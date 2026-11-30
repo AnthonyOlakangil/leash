@@ -1,6 +1,6 @@
-# Shared interfaces (lead, frozen 14:31). Code against these; report any needed change to the lead.
+# Shared interfaces
 
-Repo root: /Users/anthonyolakangil/Desktop/leash. Load env with dotenv from the repo-root `.env`.
+Load env with dotenv from the repo-root `.env`.
 Contract: contracts/src/ILeashWallet.sol. TS: `@leash/abi` (packages/abi) exports leashWalletAbi, ausdAbi, typed-data
 type objects (transferWithAuthorizationTypes, createChildTypes, pauseChildTypes), leashDomain(wallet), deployment.
 LeashWallet address: `process.env.LEASH_WALLET || deployment.leashWallet` (empty until P2 ~15:15; handle gracefully).

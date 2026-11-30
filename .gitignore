@@ -12,10 +12,11 @@ contracts/broadcast/**/dry-run/
 *.log
 .DS_Store
 env.txt
-.claude/settings.local.json
+.claude/
+CLAUDE.md
+*.tsbuildinfo
 contracts/lib/
 .agents/
-.claude/skills/
 skills-lock.json
 .env.fork
 .vercel

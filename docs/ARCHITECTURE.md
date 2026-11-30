@@ -8,7 +8,7 @@ pnpm workspace with these parts:
 
 | Path | What it is |
 | --- | --- |
-| `contracts/` | Foundry. `src/LeashWallet.sol`, `src/ILeashWallet.sol` (frozen interface), `src/mocks/MockAUSD.sol`, tests in `test/`, `test/fork/`, `test/audit/`, and `script/Deploy.s.sol`, `script/Smoke.s.sol`. |
+| `contracts/` | Foundry. `src/LeashWallet.sol`, `src/ILeashWallet.sol` (frozen interface), `src/mocks/MockAUSD.sol`, tests in `test/`, `test/fork/`, `test/audit/`, and `script/Deploy.s.sol`. |
 | `packages/abi/` | Generated ABIs and `deployments/base-sepolia.json` (chain id, AUSD address, LeashWallet address, deploy block, transaction hashes). |
 | `packages/leash-client/` | Hand-rolled x402 v2 client. Signs ERC-3009 authorizations with `from = LeashWallet` using a node key. Includes golden-vector tests. |
 | `apps/facilitator/` | Express and viem. Endpoints: `GET /supported`, `POST /verify`, `POST /settle`, `GET /events` (SSE), `POST /demo/bypass`, `POST /delegate` (relays `createChild`), `POST /admin/*` (owner actions, guarded by `ADMIN_TOKEN`). |

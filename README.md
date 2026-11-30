@@ -2,6 +2,10 @@
 
 Leash is a spending allowance for AI agents that they can split among sub-agents, with the rules enforced onchain at every payment.
 
+**B@BHacks 2.0 (UC Berkeley):** 1st place Most Technically Impressive, 1st place Agora's Best Use of AUSD, 2nd place YZi Labs track.
+
+**See it:** [replay of a recorded run](https://leash-dashboard-rho.vercel.app/?replay=1) (no keys, nothing sent) | [run it locally](#run-locally)
+
 ## Deployment and links
 
 | Item | Value |
@@ -14,7 +18,6 @@ Leash is a spending allowance for AI agents that they can split among sub-agents
 | Basescan | https://sepolia.basescan.org/address/0xD6a92b451468f1f4decA6Fa27Fd8c367163D653c |
 | Demo recording wallet (fresh deploy, verified) | `0xf7c239E1AeB8C418557349561572Ef42D3933B02`: https://sepolia.basescan.org/address/0xf7c239E1AeB8C418557349561572Ef42D3933B02 |
 | AUSD (Base Sepolia) | `0xa9012a055bd4e0eDfF8Ce09f960291C09D5322dC` (EIP-712 domain "Agora Dollar" / "1", 6 decimals) |
-| Demo video | (link coming) |
 
 ## The problem
 
@@ -105,10 +108,12 @@ pnpm demo              # facilitator :4020, seller :4021, dashboard :3000, then 
 pnpm --filter agents live   # LLM mode (needs an Anthropic key in .env)
 ```
 
-Tests:
+Tests (contract dependencies are not committed, so install them once):
 
 ```bash
-cd contracts && forge test
+cd contracts
+forge install OpenZeppelin/openzeppelin-contracts@v5.7.0 vectorized/solady@v0.1.26 foundry-rs/forge-std --no-git
+forge test --no-match-path "test/fork/*"
 forge test --fork-url $BASE_SEPOLIA_RPC_URL --match-path "test/fork/*"
 pnpm --filter @leash/client test
 ```
@@ -124,7 +129,3 @@ Repository layout and the architecture are in [docs/ARCHITECTURE.md](docs/ARCHIT
 - Authenticate the demo-only endpoints (`/demo/bypass`, force broadcast).
 - Move the owner key out of the facilitator process.
 - Independent audit before any mainnet use.
-
-## Tracks entered
-
-Hackathon: B@BHacks 2.0 (UC Berkeley). Tracks: Most Technically Impressive, Best Use of AUSD, YZi Labs, Context.dev.

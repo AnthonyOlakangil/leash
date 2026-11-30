@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
 
-/// @notice FROZEN external interface (lead, 14:33). LeashWallet must implement exactly this.
+/// @notice External interface that LeashWallet implements.
 /// Node ids start at 1. Node id 0 means "none" (root parent) and "global" in PayeeNotAllowed(0).
 interface ILeashWallet {
     struct Node {

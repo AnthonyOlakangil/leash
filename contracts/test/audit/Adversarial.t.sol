@@ -6,7 +6,7 @@ import {LeashWallet} from "../../src/LeashWallet.sol";
 import {ILeashWallet} from "../../src/ILeashWallet.sol";
 import {MockAUSD} from "../../src/mocks/MockAUSD.sol";
 
-/// Protocol-auditor adversarial tests (council gate 1). Self-contained: does not import test/Base.t.sol.
+/// Adversarial audit tests. Self-contained: does not import test/Base.t.sol.
 contract AuditAdversarialTest is Test {
     bytes32 constant TWA = 0x7c7c6cdb67a18743f49ec6fa9b35f50d52ed05cbed4cc592e13b44501c1a2267;
     bytes32 constant CC = keccak256(
